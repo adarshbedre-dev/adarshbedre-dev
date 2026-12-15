@@ -209,15 +209,15 @@ for (const [mode, theme] of Object.entries(THEMES)) {
   fs.writeFileSync(`profile/cards/header-${mode}.svg`, renderHeader(theme));
   fs.writeFileSync(`profile/cards/about-${mode}.svg`, renderAbout(theme));
   fs.writeFileSync(`profile/cards/stats-${mode}.svg`, renderStats(theme));
-  fs.writeFileSync(`profile/cards/languages-${mode}.svg`, renderLanguages(theme));
+  fs.writeFileSync(`profile/cards/languages-v2-${mode}.svg`, renderLanguages(theme));
   fs.writeFileSync(`profile/cards/footer-${mode}.svg`, renderFooter(theme));
 }
 
 const cardBlock = (name, alt) => `<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg?v=2" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg?v=2" />
-    <img alt="${alt}" src="./profile/cards/${name}-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg" />
+    <img alt="${alt}" src="./profile/cards/${name}-dark.svg" />
   </picture>
 </p>`;
 
@@ -233,7 +233,7 @@ ${cardBlock('about', 'About Adarsh')}
 
 ${cardBlock('stats', 'GitHub Stats')}
 
-${cardBlock('languages', 'Languages')}
+${cardBlock('languages-v2', 'Languages')}
 
 ### Featured Builds
 ${projectsMd}
