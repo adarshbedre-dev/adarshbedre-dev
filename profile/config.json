@@ -1,13 +1,12 @@
 {
   "username": "adarshbedre-dev",
   "shortName": "ADARSH",
-  "role": "CSE Undergrad, Agentic AI & Visual Designer",
-  "location": "Raipur, India",
+  "role": "Systems & AI",
+  "location": "",
   "aboutCommits": [
-    "Building PIPPO & Agentic AI workflow systems",
-    "Exploring embedded hardware, ESP32 & 3D web",
-    "Shipped CampusFlow, TypeWav & Pramaan",
-    "Started B.Tech CSE @ IIIT Naya Raipur (2025)"
+    "Building PIPPO & Agentic AI workflows",
+    "Exploring ESP32, edge AI & 3D web",
+    "Shipped CampusFlow, TypeWav & Pramaan"
   ],
   "stack": [
     "Python", "C++", "JavaScript", "TypeScript",

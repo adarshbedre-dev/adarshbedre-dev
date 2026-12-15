@@ -6,21 +6,16 @@
         <g opacity="0">
           <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15;1" dur="6s" begin="0s" repeatCount="indefinite" />
           <circle cx="44" cy="52" r="5" fill="#216e39" />
-          <text x="64" y="56" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#1f2328">* Building PIPPO &amp; Agentic AI workflow systems</text>
+          <text x="64" y="56" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#1f2328">* Building PIPPO &amp; Agentic AI workflows</text>
         </g>
         <g opacity="0">
           <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15;1" dur="6s" begin="0.35s" repeatCount="indefinite" />
           <circle cx="44" cy="86" r="5" fill="#216e39" />
-          <text x="64" y="90" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#1f2328">* Exploring embedded hardware, ESP32 &amp; 3D web</text>
+          <text x="64" y="90" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#1f2328">* Exploring ESP32, edge AI &amp; 3D web</text>
         </g>
         <g opacity="0">
           <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15;1" dur="6s" begin="0.7s" repeatCount="indefinite" />
           <circle cx="44" cy="120" r="5" fill="#216e39" />
           <text x="64" y="124" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#1f2328">* Shipped CampusFlow, TypeWav &amp; Pramaan</text>
-        </g>
-        <g opacity="0">
-          <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15;1" dur="6s" begin="1.0499999999999998s" repeatCount="indefinite" />
-          <circle cx="44" cy="154" r="5" fill="#216e39" />
-          <text x="64" y="158" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#1f2328">* Started B.Tech CSE @ IIIT Naya Raipur (2025)</text>
         </g>
   </svg>

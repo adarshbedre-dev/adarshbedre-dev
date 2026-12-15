@@ -78,14 +78,14 @@ function renderHeader(t) {
   for (let r = 0; r < 7; r++) {
     for (let c = 0; c < 44; c++) {
       const isLetter = grid[r][c];
-      const delay = isLetter ? c * 0.04 : ((r * 7 + c * 3) % 24) * 0.12;
+      const randFill = (r + c) % 4 === 0 ? t.g3 : (r * c) % 3 === 0 ? t.g2 : t.g1;
       const values = isLetter
-        ? `${t.g1};${t.g4};${t.g4};${t.g1}`
-        : `${t.g0};${t.g1};${t.g0}`;
-      const keyTimes = isLetter ? '0;0.25;0.8;1' : '0;0.5;1';
+        ? `${randFill};${t.g4};${t.g4};${t.g0};${randFill}`
+        : `${randFill};${t.g0};${t.g0};${t.g0};${randFill}`;
+      const delay = isLetter ? c * 0.025 : ((r * 5 + c * 3) % 16) * 0.04;
       squares.push(
-        `<rect x="${24 + c * 17}" y="${26 + r * 17}" width="13" height="13" rx="2" fill="${isLetter ? t.g1 : t.g0}">
-          <animate attributeName="fill" values="${values}" keyTimes="${keyTimes}" dur="5s" begin="${delay}s" repeatCount="indefinite" />
+        `<rect x="${24 + c * 17}" y="${26 + r * 17}" width="13" height="13" rx="2" fill="${randFill}">
+          <animate attributeName="fill" values="${values}" keyTimes="0;0.25;0.7;0.85;1" dur="6s" begin="${delay}s" repeatCount="indefinite" />
         </rect>`
       );
     }
@@ -95,7 +95,6 @@ function renderHeader(t) {
     ${squares.join('')}
     <rect x="24" y="144" width="752" height="32" rx="6" fill="${t.card}" fill-opacity="0.92" />
     <text x="38" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${t.text}">${esc(config.shortName)} // ${esc(config.role)}</text>
-    <text x="762" y="165" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="${t.g4}">${esc(config.location)}</text>
   </svg>`;
 }
 
@@ -219,11 +218,6 @@ ${cardBlock('languages', 'Languages')}
 
 ### Featured Builds
 ${projectsMd}
-
-### Connect
-${linksMd}
-
-${cardBlock('footer', 'Everything up-to-date')}
 `;
 
 fs.writeFileSync(path.resolve('README.md'), readme);
