@@ -1,0 +1,54 @@
+{
+  "username": "adarshbedre-dev",
+  "shortName": "ADARSH",
+  "role": "CSE Undergrad, Agentic AI & Visual Designer",
+  "location": "Raipur, India",
+  "aboutCommits": [
+    "Building PIPPO & Agentic AI workflow systems",
+    "Exploring embedded hardware, ESP32 & 3D web",
+    "Shipped CampusFlow, TypeWav & Pramaan",
+    "Started B.Tech CSE @ IIIT Naya Raipur (2025)"
+  ],
+  "stack": [
+    "Python", "C++", "JavaScript", "TypeScript",
+    "React", "FastAPI", "Tailwind", "Three.js",
+    "Arduino", "ESP32", "PostgreSQL", "Figma",
+    "Canva", "Git", "Linux", "Vite"
+  ],
+  "projects": [
+    {
+      "name": "PIPPO",
+      "url": "https://github.com/adarshbedre-dev",
+      "desc": "Hardware + AI voice companion on Arduino/ESP32 & 0.96\" OLED.",
+      "lang": "Python / C++",
+      "tags": ["Embedded", "Gemini API", "OLED"]
+    },
+    {
+      "name": "CampusFlow",
+      "url": "https://github.com/adarshbedre-dev",
+      "desc": "AI academic scheduler & email-to-task workspace.",
+      "lang": "React / FastAPI",
+      "tags": ["Full-Stack", "SQLAlchemy", "AI"]
+    },
+    {
+      "name": "TypeWav",
+      "url": "https://github.com/adarshbedre-dev",
+      "desc": "Voice-to-text note-taker extracting structured deadlines.",
+      "lang": "FastAPI / Groq",
+      "tags": ["Whisper", "Audio", "Web"]
+    },
+    {
+      "name": "Pramaan",
+      "url": "https://github.com/adarshbedre-dev",
+      "desc": "AI document & fake identity screening with ELA heatmap.",
+      "lang": "React / Tailwind",
+      "tags": ["Security", "OCR", "Frontend"]
+    }
+  ],
+  "links": [
+    { "label": "Portfolio", "url": "https://adarshbedre.vercel.app" },
+    { "label": "GitHub", "url": "https://github.com/adarshbedre-dev" },
+    { "label": "Codeforces", "url": "https://codeforces.com/profile/AdarshBedre" },
+    { "label": "Instagram", "url": "https://www.instagram.com/adarshbedre_/" }
+  ]
+}

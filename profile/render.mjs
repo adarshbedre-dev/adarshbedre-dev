@@ -1,0 +1,205 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const config = JSON.parse(fs.readFileSync(path.resolve('profile/config.json'), 'utf8'));
+const dataPath = path.resolve('profile/data/github.json');
+const data = fs.existsSync(dataPath)
+  ? JSON.parse(fs.readFileSync(dataPath, 'utf8'))
+  : {
+      commits: 180,
+      prs: 14,
+      issues: 9,
+      stars: 12,
+      repos: 16,
+      followers: 10,
+      totalContributions: 240,
+      bestStreak: 19,
+      languages: [
+        { name: 'Python', pct: 38 },
+        { name: 'JavaScript', pct: 28 },
+        { name: 'C++', pct: 18 },
+        { name: 'HTML/CSS', pct: 16 },
+      ],
+      weeks: [],
+    };
+
+const THEMES = {
+  dark: {
+    bg: '#0d1117',
+    card: '#161b22',
+    border: '#30363d',
+    text: '#e6edf3',
+    muted: '#8b949e',
+    g0: '#161b22',
+    g1: '#0e4429',
+    g2: '#006d32',
+    g3: '#26a641',
+    g4: '#39d353',
+  },
+  light: {
+    bg: '#ffffff',
+    card: '#f6f8fa',
+    border: '#d0d7de',
+    text: '#1f2328',
+    muted: '#656d76',
+    g0: '#ebedf0',
+    g1: '#9be9a8',
+    g2: '#40c463',
+    g3: '#30a14e',
+    g4: '#216e39',
+  },
+};
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function renderHeader(t) {
+  const squares = [];
+  for (let r = 0; r < 7; r++) {
+    for (let c = 0; c < 44; c++) {
+      const delay = ((r * 7 + c * 3) % 24) * 0.12;
+      const fill = (r + c) % 5 === 0 ? t.g4 : (r * c) % 3 === 0 ? t.g2 : t.g1;
+      squares.push(
+        `<rect x="${24 + c * 17}" y="${26 + r * 17}" width="13" height="13" rx="2" fill="${t.g0}">
+          <animate attributeName="fill" values="${t.g0};${fill};${t.g4};${t.g0}" dur="5s" begin="${delay}s" repeatCount="indefinite" />
+        </rect>`
+      );
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190">
+    <rect width="800" height="190" rx="12" fill="${t.bg}" stroke="${t.border}" />
+    ${squares.join('')}
+    <rect x="24" y="144" width="752" height="32" rx="6" fill="${t.card}" fill-opacity="0.92" />
+    <text x="38" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${t.text}">${esc(config.shortName)} // ${esc(config.role)}</text>
+    <text x="762" y="165" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="${t.g4}">${esc(config.location)}</text>
+  </svg>`;
+}
+
+function renderAbout(t) {
+  const rows = config.aboutCommits
+    .map((msg, i) => {
+      const y = 52 + i * 34;
+      const delay = i * 0.35;
+      return `
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.15;1" dur="6s" begin="${delay}s" repeatCount="indefinite" />
+          <circle cx="44" cy="${y}" r="5" fill="${t.g4}" />
+          <text x="64" y="${y + 4}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="${t.text}">* ${esc(msg)}</text>
+        </g>`;
+    })
+    .join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
+    <rect width="800" height="200" rx="12" fill="${t.bg}" stroke="${t.border}" />
+    <text x="24" y="28" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="${t.muted}">$ git log --oneline --graph</text>
+    <line x1="44" y1="46" x2="44" y2="160" stroke="${t.g2}" stroke-width="2" />
+    ${rows}
+  </svg>`;
+}
+
+function renderStats(t) {
+  const items = [
+    { label: 'COMMITS', val: data.commits },
+    { label: 'REPOS', val: data.repos },
+    { label: 'STARS', val: data.stars },
+    { label: 'STREAK', val: `${data.bestStreak}d` },
+  ];
+  const cols = items
+    .map((it, i) => {
+      const x = 32 + i * 188;
+      return `
+        <rect x="${x}" y="44" width="170" height="96" rx="8" fill="${t.card}" stroke="${t.border}" />
+        <text x="${x + 16}" y="72" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="${t.muted}">${it.label}</text>
+        <text x="${x + 16}" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="28" font-weight="700" fill="${t.g4}">${esc(it.val)}</text>`;
+    })
+    .join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="164" viewBox="0 0 800 164">
+    <rect width="800" height="164" rx="12" fill="${t.bg}" stroke="${t.border}" />
+    <text x="32" y="28" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="${t.muted}">GITHUB TELEMETRY // ${data.totalContributions} CONTRIBUTIONS</text>
+    ${cols}
+  </svg>`;
+}
+
+function renderLanguages(t) {
+  const squares = [];
+  const palette = [t.g4, t.g3, t.g2, t.g1];
+  let idx = 0;
+  for (let i = 0; i < 100; i++) {
+    const row = Math.floor(i / 25);
+    const col = i % 25;
+    const x = 28 + col * 29;
+    const y = 46 + row * 24;
+    const fill = palette[idx % palette.length];
+    if (i % 25 === 0) idx++;
+    squares.push(
+      `<rect x="${x}" y="${y}" width="22" height="18" rx="3" fill="${fill}">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="4s" begin="${(i % 25) * 0.08}s" repeatCount="indefinite" />
+      </rect>`
+    );
+  }
+  const legend = data.languages
+    .slice(0, 4)
+    .map((l, i) => `<text x="${28 + i * 185}" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="${t.text}">■ ${esc(l.name)} ${l.pct}%</text>`)
+    .join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="180" viewBox="0 0 800 180">
+    <rect width="800" height="180" rx="12" fill="${t.bg}" stroke="${t.border}" />
+    <text x="28" y="28" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="${t.muted}">LANGUAGES // 100 SQUARES</text>
+    ${squares.join('')}
+    ${legend}
+  </svg>`;
+}
+
+function renderFooter(t) {
+  const bar = Array.from({ length: 24 }, (_, i) => {
+    const x = 28 + i * 31;
+    return `<rect x="${x}" y="52" width="24" height="14" rx="2" fill="${t.g0}">
+      <animate attributeName="fill" values="${t.g0};${t.g4};${t.g4};${t.g0}" dur="4.5s" begin="${i * 0.1}s" repeatCount="indefinite" />
+    </rect>`;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="92" viewBox="0 0 800 92">
+    <rect width="800" height="92" rx="12" fill="${t.bg}" stroke="${t.border}" />
+    <text x="28" y="32" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="${t.text}">$ git push origin main — Everything up-to-date</text>
+    ${bar}
+  </svg>`;
+}
+
+fs.mkdirSync(path.resolve('profile/cards'), { recursive: true });
+for (const [mode, theme] of Object.entries(THEMES)) {
+  fs.writeFileSync(`profile/cards/header-${mode}.svg`, renderHeader(theme));
+  fs.writeFileSync(`profile/cards/about-${mode}.svg`, renderAbout(theme));
+  fs.writeFileSync(`profile/cards/stats-${mode}.svg`, renderStats(theme));
+  fs.writeFileSync(`profile/cards/languages-${mode}.svg`, renderLanguages(theme));
+  fs.writeFileSync(`profile/cards/footer-${mode}.svg`, renderFooter(theme));
+}
+
+const cardBlock = (name, alt) => `<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg" />
+    <img alt="${alt}" src="./profile/cards/${name}-dark.svg" />
+  </picture>
+</p>`;
+
+const projectsMd = config.projects
+  .map((p) => `- **[${p.name}](${p.url})** — ${p.desc} \`${p.lang}\` (${p.tags.join(' · ')})`)
+  .join('\n');
+
+const linksMd = config.links.map((l) => `[**${l.label}**](${l.url})`).join(' · ');
+
+const readme = `${cardBlock('header', config.shortName)}
+
+${cardBlock('about', 'About Adarsh')}
+
+${cardBlock('stats', 'GitHub Stats')}
+
+${cardBlock('languages', 'Languages')}
+
+### Featured Builds
+${projectsMd}
+
+### Connect
+${linksMd}
+
+${cardBlock('footer', 'Everything up-to-date')}
+`;
+
+fs.writeFileSync(path.resolve('README.md'), readme);
+console.log('Rendered all SVG cards and README.md');
