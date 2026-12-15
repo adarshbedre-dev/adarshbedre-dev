@@ -215,9 +215,9 @@ for (const [mode, theme] of Object.entries(THEMES)) {
 
 const cardBlock = (name, alt) => `<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg" />
-    <img alt="${alt}" src="./profile/cards/${name}-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg?v=2" />
+    <img alt="${alt}" src="./profile/cards/${name}-dark.svg?v=2" />
   </picture>
 </p>`;
 

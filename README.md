@@ -1,32 +1,32 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg" />
-    <img alt="ADARSH" src="./profile/cards/header-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg?v=2" />
+    <img alt="ADARSH" src="./profile/cards/header-dark.svg?v=2" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg" />
-    <img alt="About Adarsh" src="./profile/cards/about-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg?v=2" />
+    <img alt="About Adarsh" src="./profile/cards/about-dark.svg?v=2" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg" />
-    <img alt="GitHub Stats" src="./profile/cards/stats-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg?v=2" />
+    <img alt="GitHub Stats" src="./profile/cards/stats-dark.svg?v=2" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg" />
-    <img alt="Languages" src="./profile/cards/languages-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg?v=2" />
+    <img alt="Languages" src="./profile/cards/languages-dark.svg?v=2" />
   </picture>
 </p>
 
