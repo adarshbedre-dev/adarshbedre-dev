@@ -52,15 +52,40 @@ const THEMES = {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+const FONT_5X7 = {
+  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+  D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
+  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
+  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+};
+
 function renderHeader(t) {
+  const word = 'ADARSH';
+  const grid = Array.from({ length: 7 }, () => Array(44).fill(false));
+  const startCol = 4; // centers 35 cols in 44
+  for (let li = 0; li < word.length; li++) {
+    const glyph = FONT_5X7[word[li]];
+    const colBase = startCol + li * 6;
+    for (let r = 0; r < 7; r++) {
+      for (let c = 0; c < 5; c++) {
+        if (glyph[r][c] === '1') grid[r][colBase + c] = true;
+      }
+    }
+  }
+
   const squares = [];
   for (let r = 0; r < 7; r++) {
     for (let c = 0; c < 44; c++) {
-      const delay = ((r * 7 + c * 3) % 24) * 0.12;
-      const fill = (r + c) % 5 === 0 ? t.g4 : (r * c) % 3 === 0 ? t.g2 : t.g1;
+      const isLetter = grid[r][c];
+      const delay = isLetter ? c * 0.04 : ((r * 7 + c * 3) % 24) * 0.12;
+      const values = isLetter
+        ? `${t.g1};${t.g4};${t.g4};${t.g1}`
+        : `${t.g0};${t.g1};${t.g0}`;
+      const keyTimes = isLetter ? '0;0.25;0.8;1' : '0;0.5;1';
       squares.push(
-        `<rect x="${24 + c * 17}" y="${26 + r * 17}" width="13" height="13" rx="2" fill="${t.g0}">
-          <animate attributeName="fill" values="${t.g0};${fill};${t.g4};${t.g0}" dur="5s" begin="${delay}s" repeatCount="indefinite" />
+        `<rect x="${24 + c * 17}" y="${26 + r * 17}" width="13" height="13" rx="2" fill="${isLetter ? t.g1 : t.g0}">
+          <animate attributeName="fill" values="${values}" keyTimes="${keyTimes}" dur="5s" begin="${delay}s" repeatCount="indefinite" />
         </rect>`
       );
     }
