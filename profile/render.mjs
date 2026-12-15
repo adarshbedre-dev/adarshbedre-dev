@@ -142,32 +142,51 @@ function renderStats(t) {
   </svg>`;
 }
 
+const LANG_COLORS = {
+  Python: ['#3776AB', '#FFD43B'],
+  TypeScript: ['#3178C6', '#60A5FA'],
+  JavaScript: ['#F7DF1E', '#FDE047'],
+  CSS: ['#264DE4', '#38BDF8'],
+  HTML: ['#E34F26', '#FB923C'],
+  'C++': ['#00599C', '#60A5FA'],
+  C: ['#A8B9CC', '#CBD5E1'],
+};
+
 function renderLanguages(t) {
-  const squares = [];
-  const palette = [t.g4, t.g3, t.g2, t.g1];
-  let idx = 0;
-  for (let i = 0; i < 100; i++) {
-    const row = Math.floor(i / 25);
-    const col = i % 25;
-    const x = 28 + col * 29;
-    const y = 46 + row * 24;
-    const fill = palette[idx % palette.length];
-    if (i % 25 === 0) idx++;
-    squares.push(
-      `<rect x="${x}" y="${y}" width="22" height="18" rx="3" fill="${fill}">
-        <animate attributeName="opacity" values="0.35;1;0.35" dur="4s" begin="${(i % 25) * 0.08}s" repeatCount="indefinite" />
-      </rect>`
-    );
-  }
-  const legend = data.languages
-    .slice(0, 4)
-    .map((l, i) => `<text x="${28 + i * 185}" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="${t.text}">■ ${esc(l.name)} ${l.pct}%</text>`)
+  const langs = data.languages.slice(0, 4);
+  const maxPct = langs[0]?.pct || 100;
+  const totalCols = 28;
+  const rows = langs
+    .map((l, rIdx) => {
+      const y = 46 + rIdx * 32;
+      const filled = Math.max(1, Math.round((l.pct / maxPct) * totalCols));
+      const [c1, c2] = LANG_COLORS[l.name] || [t.g4, t.g3];
+      const boxes = [];
+      for (let c = 0; c < totalCols; c++) {
+        const x = 148 + c * 20;
+        const isOn = c < filled;
+        const color = c % 2 === 0 ? c1 : c2;
+        if (isOn) {
+          boxes.push(
+            `<rect x="${x}" y="${y}" width="15" height="15" rx="3" fill="${t.g0}">
+              <animate attributeName="fill" values="${t.g0};${color};${color};${t.g0}" keyTimes="0;0.15;0.85;1" dur="5.5s" begin="${(rIdx * 0.2 + c * 0.03).toFixed(2)}s" repeatCount="indefinite" />
+            </rect>`
+          );
+        } else {
+          boxes.push(`<rect x="${x}" y="${y}" width="15" height="15" rx="3" fill="${t.g0}" opacity="0.45" />`);
+        }
+      }
+      return `
+        <text x="28" y="${y + 12}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="${t.text}">${esc(l.name)}</text>
+        ${boxes.join('')}
+        <text x="772" y="${y + 12}" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="${c1}">${l.pct}%</text>`;
+    })
     .join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="180" viewBox="0 0 800 180">
-    <rect width="800" height="180" rx="12" fill="${t.bg}" stroke="${t.border}" />
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="186" viewBox="0 0 800 186">
+    <rect width="800" height="186" rx="12" fill="${t.bg}" stroke="${t.border}" />
     <text x="28" y="28" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="${t.muted}">LANGUAGES</text>
-    ${squares.join('')}
-    ${legend}
+    ${rows}
   </svg>`;
 }
 
