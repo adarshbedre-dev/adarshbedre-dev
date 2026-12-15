@@ -144,9 +144,9 @@ function renderStats(t) {
 
 const LANG_COLORS = {
   Python: ['#3776AB', '#FFD43B'],
-  TypeScript: ['#3178C6', '#60A5FA'],
-  JavaScript: ['#F7DF1E', '#FDE047'],
-  CSS: ['#264DE4', '#38BDF8'],
+  TypeScript: ['#EF4444', '#F87171'],
+  JavaScript: ['#F97316', '#FB923C'],
+  CSS: ['#A855F7', '#C084FC'],
   HTML: ['#E34F26', '#FB923C'],
   'C++': ['#00599C', '#60A5FA'],
   C: ['#A8B9CC', '#CBD5E1'],
