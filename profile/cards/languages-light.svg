@@ -202,5 +202,5 @@
       </rect><rect x="724" y="118" width="22" height="18" rx="3" fill="#216e39">
         <animate attributeName="opacity" values="0.35;1;0.35" dur="4s" begin="1.92s" repeatCount="indefinite" />
       </rect>
-    <text x="28" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#1f2328">■ Python 38%</text><text x="213" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#1f2328">■ JavaScript 28%</text><text x="398" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#1f2328">■ C++ 18%</text><text x="583" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#1f2328">■ HTML/CSS 16%</text>
+    <text x="28" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#1f2328">■ Python 46%</text><text x="213" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#1f2328">■ TypeScript 36%</text><text x="398" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#1f2328">■ JavaScript 7%</text><text x="583" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#1f2328">■ CSS 5%</text>
   </svg>
