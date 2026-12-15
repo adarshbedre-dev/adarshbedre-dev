@@ -33,5 +33,4 @@
 ### Featured Builds
 - **[PIPPO](https://github.com/adarshbedre-dev)** — Hardware + AI voice companion on Arduino/ESP32 & 0.96" OLED. `Python / C++` (Embedded · Gemini API · OLED)
 - **[CampusFlow](https://github.com/adarshbedre-dev)** — AI academic scheduler & email-to-task workspace. `React / FastAPI` (Full-Stack · SQLAlchemy · AI)
-- **[TypeWav](https://github.com/adarshbedre-dev)** — Voice-to-text note-taker extracting structured deadlines. `FastAPI / Groq` (Whisper · Audio · Web)
 - **[Pramaan](https://github.com/adarshbedre-dev)** — AI document & fake identity screening with ELA heatmap. `React / Tailwind` (Security · OCR · Frontend)

@@ -30,13 +30,6 @@
       "tags": ["Full-Stack", "SQLAlchemy", "AI"]
     },
     {
-      "name": "TypeWav",
-      "url": "https://github.com/adarshbedre-dev",
-      "desc": "Voice-to-text note-taker extracting structured deadlines.",
-      "lang": "FastAPI / Groq",
-      "tags": ["Whisper", "Audio", "Web"]
-    },
-    {
       "name": "Pramaan",
       "url": "https://github.com/adarshbedre-dev",
       "desc": "AI document & fake identity screening with ELA heatmap.",

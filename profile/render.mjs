@@ -165,7 +165,7 @@ function renderLanguages(t) {
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="180" viewBox="0 0 800 180">
     <rect width="800" height="180" rx="12" fill="${t.bg}" stroke="${t.border}" />
-    <text x="28" y="28" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="${t.muted}">LANGUAGES // 100 SQUARES</text>
+    <text x="28" y="28" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="${t.muted}">LANGUAGES</text>
     ${squares.join('')}
     ${legend}
   </svg>`;
