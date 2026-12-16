@@ -52,28 +52,17 @@ const THEMES = {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const FONT_5X7 = {
-  SMILE:   ['01110', '10001', '11011', '10001', '11011', '10101', '01110'],
-  HEART:   ['01010', '11111', '11111', '11111', '01110', '00100', '00000'],
-  INVADER: ['00100', '01110', '11111', '10101', '11111', '01010', '10001'],
-  STAR:    ['00100', '00100', '11111', '01110', '01110', '11011', '10001'],
-  GHOST:   ['01110', '11111', '10101', '11111', '11111', '11111', '10101'],
-  BOLT:    ['00110', '01100', '11111', '00110', '01100', '11000', '10000'],
-};
-
 function renderHeader(t) {
-  const icons = ['SMILE', 'HEART', 'INVADER', 'STAR', 'GHOST', 'BOLT'];
-  const grid = Array.from({ length: 7 }, () => Array(44).fill(false));
-  const startCol = 4; // centers 35 cols in 44
-  for (let li = 0; li < icons.length; li++) {
-    const glyph = FONT_5X7[icons[li]];
-    const colBase = startCol + li * 6;
-    for (let r = 0; r < 7; r++) {
-      for (let c = 0; c < 5; c++) {
-        if (glyph[r][c] === '1') grid[r][colBase + c] = true;
-      }
-    }
-  }
+  const waveRows = [
+    '00000000000011111110000000000000000000000000',
+    '00000000011111111111101000000000000000000000',
+    '00000001111111000111110100000000000000000000',
+    '00000111111000000001100010000011100000001100',
+    '00011111100001110000000000001111110000111110',
+    '01111111111111111110011100111111111101111111',
+    '11111111111111111111111111111111111111111111',
+  ];
+  const grid = waveRows.map((row) => Array.from(row, (ch) => ch === '1'));
 
   const squares = [];
   for (let r = 0; r < 7; r++) {
