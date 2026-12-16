@@ -10,7 +10,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg" />
-    <img alt="About Adarsh" src="./profile/cards/about-dark.svg" />
+    <img alt="About Spaghetti" src="./profile/cards/about-dark.svg" />
   </picture>
 </p>
 

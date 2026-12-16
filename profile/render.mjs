@@ -55,15 +55,20 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const FONT_5X7 = {
   A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
   D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
+  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
+  G: ['01110', '10001', '10000', '10111', '10001', '10001', '01110'],
+  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+  I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
+  P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
   R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
   S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
-  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
 };
 
 function renderHeader(t) {
-  const word = 'ADARSH';
-  const grid = Array.from({ length: 7 }, () => Array(44).fill(false));
-  const startCol = 4; // centers 35 cols in 44
+  const word = 'SPAGHETTI';
+  const grid = Array.from({ length: 7 }, () => Array(55).fill(false));
+  const startCol = 1; // centers 53 cols in 55
   for (let li = 0; li < word.length; li++) {
     const glyph = FONT_5X7[word[li]];
     const colBase = startCol + li * 6;
@@ -229,7 +234,7 @@ const linksMd = config.links.map((l) => `[**${l.label}**](${l.url})`).join(' · 
 
 const readme = `${cardBlock('header', config.shortName)}
 
-${cardBlock('about', 'About Adarsh')}
+${cardBlock('about', 'About Spaghetti')}
 
 ${cardBlock('stats', 'GitHub Stats')}
 
