@@ -104,10 +104,8 @@
               <animate attributeName="fill" values="#161b22;#F87171;#F87171;#161b22" keyTimes="0;0.15;0.85;1" dur="5.5s" begin="0.77s" repeatCount="indefinite" />
             </rect><rect x="548" y="78" width="15" height="15" rx="3" fill="#161b22">
               <animate attributeName="fill" values="#161b22;#EF4444;#EF4444;#161b22" keyTimes="0;0.15;0.85;1" dur="5.5s" begin="0.80s" repeatCount="indefinite" />
-            </rect><rect x="568" y="78" width="15" height="15" rx="3" fill="#161b22">
-              <animate attributeName="fill" values="#161b22;#F87171;#F87171;#161b22" keyTimes="0;0.15;0.85;1" dur="5.5s" begin="0.83s" repeatCount="indefinite" />
-            </rect><rect x="588" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="608" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="628" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="648" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="668" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="688" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" />
-        <text x="772" y="90" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#EF4444">36%</text>
+            </rect><rect x="568" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="588" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="608" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="628" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="648" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="668" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" /><rect x="688" y="78" width="15" height="15" rx="3" fill="#161b22" opacity="0.45" />
+        <text x="772" y="90" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#EF4444">35%</text>
         <text x="28" y="122" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#e6edf3">JavaScript</text>
         <rect x="148" y="110" width="15" height="15" rx="3" fill="#161b22">
               <animate attributeName="fill" values="#161b22;#F97316;#F97316;#161b22" keyTimes="0;0.15;0.85;1" dur="5.5s" begin="0.40s" repeatCount="indefinite" />
