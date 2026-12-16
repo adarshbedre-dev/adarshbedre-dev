@@ -60,7 +60,7 @@
             </rect><rect x="688" y="46" width="15" height="15" rx="3" fill="#161b22">
               <animate attributeName="fill" values="#161b22;#FFD43B;#FFD43B;#161b22" keyTimes="0;0.15;0.85;1" dur="5.5s" begin="0.81s" repeatCount="indefinite" />
             </rect>
-        <text x="772" y="58" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#3776AB">46%</text>
+        <text x="772" y="58" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#3776AB">47%</text>
         <text x="28" y="90" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#e6edf3">TypeScript</text>
         <rect x="148" y="78" width="15" height="15" rx="3" fill="#161b22">
               <animate attributeName="fill" values="#161b22;#EF4444;#EF4444;#161b22" keyTimes="0;0.15;0.85;1" dur="5.5s" begin="0.20s" repeatCount="indefinite" />
