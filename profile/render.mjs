@@ -64,30 +64,39 @@ function renderHeader(t) {
   ];
   const grid = waveRows.map((row) => Array.from(row, (ch) => ch === '1'));
 
-  const squares = [];
+  const bgSquares = [];
+  const waveSquares = [];
   for (let r = 0; r < 7; r++) {
     for (let c = 0; c < 44; c++) {
-      const isLetter = grid[r][c];
       const randFill = (r + c) % 4 === 0 ? t.g3 : (r * c) % 3 === 0 ? t.g2 : t.g1;
-      const values = isLetter
-        ? `${randFill};${t.g4};${t.g4};${t.g0};${randFill}`
-        : `${randFill};${t.g0};${t.g0};${t.g0};${randFill}`;
-      const delay = isLetter ? c * 0.025 : ((r * 5 + c * 3) % 16) * 0.04;
       const baseY = 26 + r * 17;
-      const waveAnim = isLetter
-        ? `<animate attributeName="y" values="${baseY};${baseY - 6};${baseY};${baseY + 4};${baseY}" dur="2.6s" begin="${(c * 0.08).toFixed(2)}s" repeatCount="indefinite" />`
-        : '';
-      squares.push(
-        `<rect x="${24 + c * 17}" y="${baseY}" width="13" height="13" rx="2" fill="${randFill}">
-          <animate attributeName="fill" values="${values}" keyTimes="0;0.25;0.7;0.85;1" dur="6s" begin="${delay}s" repeatCount="indefinite" />
-          ${waveAnim}
-        </rect>`
+      bgSquares.push(
+        `<rect x="${24 + c * 17}" y="${baseY}" width="13" height="13" rx="2" fill="${t.g0}" />`
       );
+      if (grid[r][c]) {
+        const waveFill = r <= 2 ? t.g4 : r <= 4 ? t.g3 : t.g2;
+        waveSquares.push(
+          `<rect x="${24 + c * 17}" y="${baseY}" width="13" height="13" rx="2" fill="${waveFill}" />`
+        );
+      }
     }
   }
+  const tileW = 44 * 17; // 748
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190">
+    <defs>
+      <clipPath id="waveClip">
+        <rect x="24" y="24" width="748" height="120" />
+      </clipPath>
+    </defs>
     <rect width="800" height="190" rx="12" fill="${t.bg}" stroke="${t.border}" />
-    ${squares.join('')}
+    ${bgSquares.join('')}
+    <g clip-path="url(#waveClip)">
+      <g>
+        <g>${waveSquares.join('')}</g>
+        <g transform="translate(-${tileW}, 0)">${waveSquares.join('')}</g>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="${tileW} 0" dur="5s" repeatCount="indefinite" />
+      </g>
+    </g>
     <rect x="24" y="144" width="752" height="32" rx="6" fill="${t.card}" fill-opacity="0.92" />
     <text x="38" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${t.text}">${esc(config.shortName)} // ${esc(config.role)}</text>
   </svg>`;
