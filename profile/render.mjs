@@ -93,31 +93,34 @@ function renderHeader(t) {
     jumbledColors[j] = tmp;
   }
 
-  const squares = [];
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
+  const bgCols = [];
+  const fgCols = [];
+  for (let c = 0; c < cols; c++) {
+    const delay = (c * 0.014).toFixed(3);
+    const bgRects = [];
+    const fgRects = [];
+    for (let r = 0; r < rows; r++) {
       const idx = r * cols + c;
-      const jCol = jumbledColors[idx];
-      const tCol = targetColors[idx];
-      const delay = (c * 0.016).toFixed(3);
-      squares.push(
-        `<rect x="${25 + c * 5}" y="${18 + r * 5}" width="4" height="4" rx="1" fill="${jCol}">` +
-          `<animate attributeName="fill" values="${jCol};${jCol};${tCol};${tCol};${jCol};${jCol}" keyTimes="0;0.12;0.38;0.74;0.90;1" dur="12s" begin="${delay}s" repeatCount="indefinite" />` +
-        `</rect>`
-      );
+      const x = 25 + c * 5;
+      const y = 18 + r * 5;
+      bgRects.push(`<rect x="${x}" y="${y}" width="4" height="4" rx="1" fill="${jumbledColors[idx]}"/>`);
+      fgRects.push(`<rect x="${x}" y="${y}" width="4" height="4" rx="1" fill="${targetColors[idx]}"/>`);
     }
+    bgCols.push(`<g>${bgRects.join('')}</g>`);
+    fgCols.push(`<g class="col" style="animation-delay:${delay}s">${fgRects.join('')}</g>`);
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190">
     <style>
-      @keyframes morph {
-        0%, 12%, 90%, 100% { fill: var(--j); }
-        38%, 74% { fill: var(--t); }
+      @keyframes reveal {
+        0%, 10%, 92%, 100% { opacity: 0; }
+        36%, 76% { opacity: 1; }
       }
-      .p { fill: var(--j); animation: morph 12s ease-in-out infinite; }
+      .col { opacity: 0; animation: reveal 12s ease-in-out infinite; will-change: opacity; }
     </style>
     <rect width="800" height="190" rx="12" fill="${t.bg}" stroke="${t.border}" />
-    ${squares.join('')}
+    ${bgCols.join('')}
+    ${fgCols.join('')}
     <rect x="24" y="144" width="752" height="32" rx="6" fill="${t.card}" fill-opacity="0.92" />
     <text x="38" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${t.text}">${esc(config.shortName)} // ${esc(config.role)}</text>
   </svg>`;
