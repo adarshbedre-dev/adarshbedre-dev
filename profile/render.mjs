@@ -109,6 +109,13 @@ function renderHeader(t) {
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190">
+    <style>
+      @keyframes morph {
+        0%, 12%, 90%, 100% { fill: var(--j); }
+        38%, 74% { fill: var(--t); }
+      }
+      .p { fill: var(--j); animation: morph 12s ease-in-out infinite; }
+    </style>
     <rect width="800" height="190" rx="12" fill="${t.bg}" stroke="${t.border}" />
     ${squares.join('')}
     <rect x="24" y="144" width="752" height="32" rx="6" fill="${t.card}" fill-opacity="0.92" />
