@@ -94,7 +94,7 @@ function renderHeader(t) {
   }
 
   const buckets = 8;
-  const bgRects = [];
+  const bgGroups = Array.from({ length: buckets }, () => []);
   const fgGroups = Array.from({ length: buckets }, () => []);
 
   let bSeed = 4242;
@@ -103,15 +103,18 @@ function renderHeader(t) {
       const idx = r * cols + c;
       const x = 25 + c * 5;
       const y = 18 + r * 5;
-      bgRects.push(`<rect x="${x}" y="${y}" width="4" height="4" rx="1" fill="${jumbledColors[idx]}"/>`);
       bSeed = (bSeed * 1664525 + 1013904223) >>> 0;
       const b = bSeed % buckets;
+      bgGroups[b].push(`<rect x="${x}" y="${y}" width="4" height="4" rx="1" fill="${jumbledColors[idx]}"/>`);
       fgGroups[b].push(`<rect x="${x}" y="${y}" width="4" height="4" rx="1" fill="${targetColors[idx]}"/>`);
     }
   }
 
+  const bgLayers = bgGroups
+    .map((rects, b) => `<g class="bgb" style="animation-delay:${(b * 0.4).toFixed(2)}s">${rects.join('')}</g>`)
+    .join('');
   const fgLayers = fgGroups
-    .map((rects, b) => `<g class="b" style="animation-delay:${(b * 0.22).toFixed(2)}s">${rects.join('')}</g>`)
+    .map((rects, b) => `<g class="b" style="animation-delay:${(b * 0.22).toFixed(2)}s, ${(b * 0.4).toFixed(2)}s">${rects.join('')}</g>`)
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190">
@@ -120,10 +123,15 @@ function renderHeader(t) {
         0%, 10%, 92%, 100% { opacity: 0; }
         34%, 74% { opacity: 1; }
       }
-      .b { opacity: 0; animation: disintegrate 12s ease-in-out infinite; }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-2.5px); }
+      }
+      .bgb { animation: float 3.2s ease-in-out infinite; }
+      .b { opacity: 0; animation: disintegrate 12s ease-in-out infinite, float 3.2s ease-in-out infinite; }
     </style>
     <rect width="800" height="190" rx="12" fill="${t.bg}" stroke="${t.border}" />
-    <g>${bgRects.join('')}</g>
+    ${bgLayers}
     ${fgLayers}
     <rect x="24" y="144" width="752" height="32" rx="6" fill="${t.card}" fill-opacity="0.92" />
     <text x="38" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${t.text}">${esc(config.shortName)} // ${esc(config.role)}</text>
