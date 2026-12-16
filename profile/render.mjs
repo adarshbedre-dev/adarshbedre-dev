@@ -53,50 +53,40 @@ const THEMES = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function renderHeader(t) {
-  const waveRows = [
-    '00000000000011111110000000000000000000000000',
-    '00000000011111111111101000000000000000000000',
-    '00000001111111000111110100000000000000000000',
-    '00000111111000000001100010000011100000001100',
-    '00011111100001110000000000001111110000111110',
-    '01111111111111111110011100111111111101111111',
-    '11111111111111111111111111111111111111111111',
-  ];
-  const grid = waveRows.map((row) => Array.from(row, (ch) => ch === '1'));
+  const cols = 44;
+  const rows = 7;
+  const steps = 12;
+  const squares = [];
 
-  const bgSquares = [];
-  const waveSquares = [];
-  for (let r = 0; r < 7; r++) {
-    for (let c = 0; c < 44; c++) {
-      const randFill = (r + c) % 4 === 0 ? t.g3 : (r * c) % 3 === 0 ? t.g2 : t.g1;
-      const baseY = 26 + r * 17;
-      bgSquares.push(
-        `<rect x="${24 + c * 17}" y="${baseY}" width="13" height="13" rx="2" fill="${t.g0}" />`
-      );
-      if (grid[r][c]) {
-        const waveFill = r <= 2 ? t.g4 : r <= 4 ? t.g3 : t.g2;
-        waveSquares.push(
-          `<rect x="${24 + c * 17}" y="${baseY}" width="13" height="13" rx="2" fill="${waveFill}" />`
-        );
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const fills = [];
+      for (let i = 0; i <= steps; i++) {
+        const phase = (2 * Math.PI * i) / steps - c * 0.28;
+        const waveHeight = 3.2 + 2.4 * Math.sin(phase);
+        const crestRow = rows - 1 - waveHeight;
+        if (r < crestRow) {
+          fills.push(t.g0);
+        } else {
+          const depth = r - crestRow;
+          if (depth < 1.0) fills.push(t.g4);
+          else if (depth < 2.2) fills.push(t.g3);
+          else if (depth < 3.5) fills.push(t.g2);
+          else fills.push(t.g1);
+        }
       }
+      const baseY = 26 + r * 17;
+      squares.push(
+        `<rect x="${24 + c * 17}" y="${baseY}" width="13" height="13" rx="2" fill="${fills[0]}">
+          <animate attributeName="fill" values="${fills.join(';')}" dur="3.6s" repeatCount="indefinite" />
+        </rect>`
+      );
     }
   }
-  const tileW = 44 * 17; // 748
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190">
-    <defs>
-      <clipPath id="waveClip">
-        <rect x="24" y="24" width="748" height="120" />
-      </clipPath>
-    </defs>
     <rect width="800" height="190" rx="12" fill="${t.bg}" stroke="${t.border}" />
-    ${bgSquares.join('')}
-    <g clip-path="url(#waveClip)">
-      <g>
-        <g>${waveSquares.join('')}</g>
-        <g transform="translate(-${tileW}, 0)">${waveSquares.join('')}</g>
-        <animateTransform attributeName="transform" type="translate" from="0 0" to="${tileW} 0" dur="5s" repeatCount="indefinite" />
-      </g>
-    </g>
+    ${squares.join('')}
     <rect x="24" y="144" width="752" height="32" rx="6" fill="${t.card}" fill-opacity="0.92" />
     <text x="38" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${t.text}">${esc(config.shortName)} // ${esc(config.role)}</text>
   </svg>`;
