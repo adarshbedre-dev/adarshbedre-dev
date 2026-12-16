@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg?v=waves" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg?v=waves" />
-    <img alt="ADARSH" src="./profile/cards/header-dark.svg?v=waves" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg?v=waves2" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg?v=waves2" />
+    <img alt="SPAGHETTI" src="./profile/cards/header-dark.svg?v=waves2" />
   </picture>
 </p>
 
