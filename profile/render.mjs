@@ -53,33 +53,106 @@ const THEMES = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function renderHeader(t) {
-  const cols = 44;
-  const rows = 7;
-  const steps = 12;
-  const squares = [];
+  const cols = 150;
+  const rows = 24;
+  const total = cols * rows;
+  const palette = [t.g0, t.g1, t.g2, t.g3, t.g4];
 
+  // Procedural luminance map for Van Gogh's The Starry Night
+  const targetColors = new Array(total);
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      const fills = [];
-      for (let i = 0; i <= steps; i++) {
-        const phase = (2 * Math.PI * i) / steps - c * 0.28;
-        const waveHeight = 3.2 + 2.4 * Math.sin(phase);
-        const crestRow = rows - 1 - waveHeight;
-        if (r < crestRow) {
-          fills.push(t.g0);
-        } else {
-          const depth = r - crestRow;
-          if (depth < 1.0) fills.push(t.g4);
-          else if (depth < 2.2) fills.push(t.g3);
-          else if (depth < 3.5) fills.push(t.g2);
-          else fills.push(t.g1);
+      const nx = c / cols; // 0..1
+      const ny = r / rows; // 0..1
+
+      // Base sky swirling flow field
+      const dx1 = nx - 0.48;
+      const dy1 = ny - 0.34;
+      const dist1 = Math.hypot(dx1 * 1.8, dy1);
+      const angle1 = Math.atan2(dy1, dx1);
+      const swirl1 = Math.sin(dist1 * 26 - angle1 * 2) * Math.exp(-dist1 * 2.8);
+
+      const dx2 = nx - 0.30;
+      const dy2 = ny - 0.42;
+      const dist2 = Math.hypot(dx2 * 1.8, dy2);
+      const swirl2 = Math.sin(dist2 * 22 + Math.atan2(dy2, dx2) * 2) * Math.exp(-dist2 * 3.5);
+
+      const skyWave = 0.28 + 0.16 * Math.sin(nx * 18 + Math.sin(ny * 8) * 1.5) + 0.25 * swirl1 + 0.18 * swirl2;
+      let lum = skyWave;
+
+      // Glowing stars
+      const stars = [
+        [0.10, 0.18, 0.045],
+        [0.28, 0.14, 0.040],
+        [0.40, 0.20, 0.042],
+        [0.58, 0.14, 0.038],
+        [0.72, 0.22, 0.045],
+        [0.94, 0.16, 0.036],
+      ];
+      for (const [sx, sy, sr] of stars) {
+        const d = Math.hypot((nx - sx) * 2.2, ny - sy);
+        if (d < sr * 2.5) lum += 0.65 * Math.exp(-(d * d) / (sr * sr));
+      }
+
+      // Bright crescent moon in upper right
+      const mx = nx - 0.86;
+      const my = ny - 0.24;
+      const md = Math.hypot(mx * 2.2, my);
+      if (md < 0.18) lum += 0.85 * Math.exp(-(md * md) / 0.008);
+      if (md < 0.075 && mx < 0.015) lum -= 0.25;
+
+      // Rolling hills (lower third)
+      const hillY = 0.72 + 0.06 * Math.sin(nx * 9 + 0.5) + 0.03 * Math.cos(nx * 20);
+      if (ny > hillY) {
+        lum = 0.12 + 0.08 * Math.sin(nx * 35 + ny * 12);
+      }
+
+      // Village & church spire silhouette
+      if (nx > 0.54 && nx < 0.62 && ny > 0.68) lum = 0.08;
+      if (nx > 0.572 && nx < 0.586 && ny > 0.50 && ny <= 0.68) lum = 0.06;
+      // Tiny lit village windows
+      if (ny > 0.78 && ny < 0.88 && ((c === 83 && r === 20) || (c === 88 && r === 21) || (c === 92 && r === 19))) {
+        lum = 0.85;
+      }
+
+      // Cypress tree silhouette on the left (flame-like)
+      const cx = 0.18;
+      const cyBase = 1.0;
+      if (ny > 0.08) {
+        const widthAtY = 0.055 * Math.pow((ny - 0.08) / 0.92, 0.75) + 0.01 * Math.sin(ny * 28);
+        if (Math.abs(nx - cx) < widthAtY) {
+          lum = 0.04 + 0.06 * Math.sin(ny * 40 + nx * 30);
         }
       }
-      const baseY = 26 + r * 17;
+
+      const clamped = Math.max(0, Math.min(0.999, lum));
+      const idx = clamped < 0.18 ? 0 : clamped < 0.34 ? 1 : clamped < 0.52 ? 2 : clamped < 0.72 ? 3 : 4;
+      targetColors[r * cols + c] = palette[idx];
+    }
+  }
+
+  // Deterministic shuffle of the exact same multiset of green pixels
+  const jumbledColors = targetColors.slice();
+  let seed = 1337;
+  for (let i = jumbledColors.length - 1; i > 0; i--) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    const tmp = jumbledColors[i];
+    jumbledColors[i] = jumbledColors[j];
+    jumbledColors[j] = tmp;
+  }
+
+  const squares = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const idx = r * cols + c;
+      const jCol = jumbledColors[idx];
+      const tCol = targetColors[idx];
+      const delay = (c * 0.016).toFixed(3);
       squares.push(
-        `<rect x="${24 + c * 17}" y="${baseY}" width="13" height="13" rx="2" fill="${fills[0]}">
-          <animate attributeName="fill" values="${fills.join(';')}" dur="3.6s" repeatCount="indefinite" />
-        </rect>`
+        `<rect x="${25 + c * 5}" y="${18 + r * 5}" width="4" height="4" rx="1" fill="${jCol}">` +
+          `<animate attributeName="fill" values="${jCol};${jCol};${tCol};${tCol};${jCol};${jCol}" keyTimes="0;0.12;0.38;0.74;0.90;1" dur="12s" begin="${delay}s" repeatCount="indefinite" />` +
+        `</rect>`
       );
     }
   }
