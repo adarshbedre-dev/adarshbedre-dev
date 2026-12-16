@@ -73,9 +73,14 @@ function renderHeader(t) {
         ? `${randFill};${t.g4};${t.g4};${t.g0};${randFill}`
         : `${randFill};${t.g0};${t.g0};${t.g0};${randFill}`;
       const delay = isLetter ? c * 0.025 : ((r * 5 + c * 3) % 16) * 0.04;
+      const baseY = 26 + r * 17;
+      const waveAnim = isLetter
+        ? `<animate attributeName="y" values="${baseY};${baseY - 6};${baseY};${baseY + 4};${baseY}" dur="2.6s" begin="${(c * 0.08).toFixed(2)}s" repeatCount="indefinite" />`
+        : '';
       squares.push(
-        `<rect x="${24 + c * 17}" y="${26 + r * 17}" width="13" height="13" rx="2" fill="${randFill}">
+        `<rect x="${24 + c * 17}" y="${baseY}" width="13" height="13" rx="2" fill="${randFill}">
           <animate attributeName="fill" values="${values}" keyTimes="0;0.25;0.7;0.85;1" dur="6s" begin="${delay}s" repeatCount="indefinite" />
+          ${waveAnim}
         </rect>`
       );
     }
