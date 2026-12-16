@@ -93,35 +93,38 @@ function renderHeader(t) {
     jumbledColors[j] = tmp;
   }
 
+  const buckets = 8;
   const bgRects = [];
-  const fgRects = [];
+  const fgGroups = Array.from({ length: buckets }, () => []);
+
+  let bSeed = 4242;
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const idx = r * cols + c;
       const x = 25 + c * 5;
       const y = 18 + r * 5;
       bgRects.push(`<rect x="${x}" y="${y}" width="4" height="4" rx="1" fill="${jumbledColors[idx]}"/>`);
-      fgRects.push(`<rect x="${x}" y="${y}" width="4" height="4" rx="1" fill="${targetColors[idx]}"/>`);
+      bSeed = (bSeed * 1664525 + 1013904223) >>> 0;
+      const b = bSeed % buckets;
+      fgGroups[b].push(`<rect x="${x}" y="${y}" width="4" height="4" rx="1" fill="${targetColors[idx]}"/>`);
     }
   }
 
+  const fgLayers = fgGroups
+    .map((rects, b) => `<g class="b" style="animation-delay:${(b * 0.22).toFixed(2)}s">${rects.join('')}</g>`)
+    .join('');
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190">
-    <defs>
-      <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#fff"/>
-        <stop offset="45%" stop-color="#fff"/>
-        <stop offset="55%" stop-color="#000"/>
-        <stop offset="100%" stop-color="#000"/>
-      </linearGradient>
-      <mask id="revealMask">
-        <rect x="-1000" y="0" width="2800" height="190" fill="url(#sweepGrad)">
-          <animateTransform attributeName="transform" type="translate" values="-600 0;-600 0;600 0;600 0;-600 0;-600 0" keyTimes="0;0.10;0.36;0.76;0.92;1" dur="12s" repeatCount="indefinite"/>
-        </rect>
-      </mask>
-    </defs>
+    <style>
+      @keyframes disintegrate {
+        0%, 10%, 92%, 100% { opacity: 0; }
+        34%, 74% { opacity: 1; }
+      }
+      .b { opacity: 0; animation: disintegrate 12s ease-in-out infinite; }
+    </style>
     <rect width="800" height="190" rx="12" fill="${t.bg}" stroke="${t.border}" />
     <g>${bgRects.join('')}</g>
-    <g mask="url(#revealMask)">${fgRects.join('')}</g>
+    ${fgLayers}
     <rect x="24" y="144" width="752" height="32" rx="6" fill="${t.card}" fill-opacity="0.92" />
     <text x="38" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${t.text}">${esc(config.shortName)} // ${esc(config.role)}</text>
   </svg>`;
